@@ -1,0 +1,21 @@
+name: Windows Arm Test Platform
+on:
+  push:
+    branches:
+      - win32-sve2-workflow
+jobs:
+  testplatform:
+    runs-on: windows-11-arm
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Build
+        run: |
+          cmake -S . -B build -DSDL_TESTS=ON
+          cmake --build build
+
+      - name: Test Platform
+        run: |
+          cd build\Debug
+          ..\test\Debug\testplatform.exe
